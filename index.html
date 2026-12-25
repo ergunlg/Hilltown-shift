@@ -89,127 +89,28 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
-                <button onclick="generateAutoSchedule()" class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
+                <button onclick="generateAutoSchedule(true)" class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-2.5 rounded-lg transition shadow-sm" title="İzinleri koruyarak farklı bir kombinasyon dener">
+                    <i data-lucide="shuffle" class="w-4 h-4"></i> Farklı Varyasyon Dene
+                </button>
+                <button onclick="generateAutoSchedule(false)" class="flex-1 md:flex-none flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-lg transition shadow-sm">
                     <i data-lucide="sparkles" class="w-4 h-4"></i> Kurallara Göre Otomatik Doldur
                 </button>
             </div>
         </div>
-
-        <!-- Bilgilendirme / Kural Özeti -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
-            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 flex items-center gap-3">
-                <div class="bg-blue-100 p-2 rounded-lg text-blue-700"><i data-lucide="sun" class="w-5 h-5"></i></div>
-                <div class="text-xs text-blue-900">
-                    <p class="font-bold">Sabahçı (10 - 19)</p>
-                    <p>İzin gününden <b>1 gün önce</b> atanır.</p>
-                </div>
-            </div>
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex items-center gap-3">
-                <div class="bg-amber-100 p-2 rounded-lg text-amber-700"><i data-lucide="moon" class="w-5 h-5"></i></div>
-                <div class="text-xs text-amber-900">
-                    <p class="font-bold">Akşamcı (13 - 22)</p>
-                    <p>İzin gününden <b>1 gün sonra</b> atanır.</p>
-                </div>
-            </div>
-            <div class="bg-purple-50 border border-purple-200 rounded-xl p-3 flex items-center gap-3">
-                <div class="bg-purple-100 p-2 rounded-lg text-purple-700"><i data-lucide="clock" class="w-5 h-5"></i></div>
-                <div class="text-xs text-purple-900">
-                    <p class="font-bold">Pazar Ara (12 - 21)</p>
-                    <p>Pazar 5 kişi tam kadroysa 1 kişi ara vardiya.</p>
-                </div>
-            </div>
-            <div class="bg-rose-50 border border-rose-200 rounded-xl p-3 flex items-center gap-3">
-                <div class="bg-rose-100 p-2 rounded-lg text-rose-700"><i data-lucide="scale" class="w-5 h-5"></i></div>
-                <div class="text-xs text-rose-900">
-                    <p class="font-bold">2+ İzinli / Fazla Mesai</p>
-                    <p><b>12-22</b> (+1s) mesaisi izin dönüşü düşülür.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Vardiya Tablosu (Excel Formatı) -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="table-container overflow-x-auto">
-                <table class="w-full excel-table border-collapse text-center" id="scheduleTable">
-                    <!-- JS ile doldurulacak -->
-                </table>
-            </div>
-        </div>
-
-        <!-- Özet İstatistikler -->
-        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
-            <h3 class="text-sm font-bold text-slate-700 mb-3 flex items-center gap-2">
-                <i data-lucide="bar-chart-3" class="w-4 h-4 text-indigo-600"></i> Günlük Dağılım & Denge Kontrolü
-            </h3>
-            <div class="overflow-x-auto">
-                <table class="w-full text-xs text-center border-collapse" id="statsTable">
-                    <!-- JS ile doldurulacak -->
-                </table>
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Personel ve İzin Günü Ayar Modalı -->
-    <div id="employeeModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4 z-50 no-print">
-        <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden">
-            <div class="bg-slate-900 text-white px-5 py-4 flex justify-between items-center">
-                <h2 class="font-bold text-base flex items-center gap-2">
-                    <i data-lucide="users" class="w-5 h-5"></i> Personel & Sabit İzin Günleri
-                </h2>
-                <button onclick="closeEmployeeModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
-            </div>
-            <div class="p-5 max-h-[60vh] overflow-y-auto space-y-3" id="employeeListContainer">
-                <!-- JS ile doldurulacak -->
-            </div>
-            <div class="p-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row gap-2 justify-between">
-                <div class="flex gap-2 flex-1">
-                    <input type="text" id="newEmpName" placeholder="Yeni personel adı..." class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-indigo-500">
-                    <button onclick="addEmployee()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">Ekle</button>
-                </div>
-                <button onclick="saveAndCloseModal()" class="bg-slate-800 hover:bg-slate-900 text-white px-5 py-2 rounded-lg text-sm font-medium transition">Tamam</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Bildirim Mesajı (Alert yerine) -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 z-50 no-print">
-        <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400"></i>
-        <span id="toastMsg" class="text-sm font-medium"></span>
-    </div>
-
-    <script>
-        // --- BAŞLANGIÇ VERİLERİ (Görsellerden alınan ekip ve izin günleri) ---
-        // İzin Günü İndeksleri: 0: Pazartesi, 1: Salı, 2: Çarşamba, 3: Perşembe, 4: Cuma, 5: Cumartesi, 6: Pazar
-        let employees = [
-            { id: 1, name: "ERGÜN TÜFEKÇİ", offDay: 3 },      // Perşembe
-            { id: 2, name: "EMRE KARAKUŞ", offDay: 4 },       // Cuma
-            { id: 3, name: "EDA UZUN", offDay: 1 },           // Salı
-            { id: 4, name: "ERKAN GÜGERCİNOĞLU", offDay: 2 }, // Çarşamba
-            { id: 5, name: "ALPEREN KARACA", offDay: 0 }      // Pazartesi
-        ];
-
-        const dayNames = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"];
-        
-        // Tıklama ile dönülecek vardiya seçenekleri
-        const shiftOptions = [
-            { start: "10", end: "19", label: "Sabah", color: "bg-blue-50 text-blue-900" },
-            { start: "13", end: "22", label: "Akşam", color: "bg-amber-50 text-amber-900" },
-            { start: "0",  end: "0",  label: "İzin",  color: "bg-slate-200 text-slate-600 font-bold" },
-            { start: "12", end: "21", label: "Ara",   color: "bg-purple-50 text-purple-900" },
-            { start: "12", end: "22", label: "Ara+",  color: "bg-purple-50 text-purple-900" },
-            { start: "10", end: "18", label: "Erken", color: "bg-emerald-50 text-emerald-900" }
-        ];
-
-        // Program verisi: schedule[empId][dayIndex] = { start: "10", end: "19" }
-        let schedule = {};
-        let currentStartDate = new Date("2026-11-30"); // Örnek görseldeki tarih
-
-        // --- OTOMATİK VARDİYA ALGORİTMASI (Manuel İzinleri Korur) ---
-        function generateAutoSchedule() {
+        // --- OTOMATİK VARDİYA ALGORİTMASI (Manuel İzinleri Korur & Varyasyon Üretir) ---
+        function generateAutoSchedule(isShuffle = false) {
             // 1. Adım: Tabloda şu an manuel olarak "0 - 0" (İzin) seçilmiş günleri kaydet
             let manualOffs = {};
             let overtimeDebt = {}; // Fazla mesai borcu (saat olarak)
+            let empOrder = [...employees];
+
+            // Eğer "Farklı Varyasyon Dene" tıklandıysa çalışan sırasını karıştır
+            if (isShuffle) {
+                for (let i = empOrder.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [empOrder[i], empOrder[j]] = [empOrder[j], empOrder[i]];
+                }
+            }
 
             employees.forEach(emp => {
                 manualOffs[emp.id] = [];
@@ -221,6 +122,202 @@
                             manualOffs[emp.id].push(d);
                         }
                     }
+                } else {
+                    // İlk açılışta (tablo boşsa) kayıtlı sabit izin gününü al
+                    const off = parseInt(emp.offDay);
+                    if (off >= 0 && off <= 6) {
+                        manualOffs[emp.id].push(off);
+                    }
+                }
+
+                // Tüm günleri sıfırla ve sadece manuel izinleri yerleştir
+                schedule[emp.id] = Array(7).fill(null);
+                manualOffs[emp.id].forEach(offDay => {
+                    schedule[emp.id][offDay] = { start: "0", end: "0" };
+                });
+            });
+
+            // 2. Adım: İzin öncesi (10-19) / izin sonrası (13-22) kurallarını uygula
+            employees.forEach(emp => {
+                manualOffs[emp.id].forEach(off => {
+                    const prevDay = (off - 1 + 7) % 7;
+                    if (!schedule[emp.id][prevDay]) {
+                        schedule[emp.id][prevDay] = { start: "10", end: "19" };
+                    }
+                    const nextDay = (off + 1) % 7;
+                    if (!schedule[emp.id][nextDay]) {
+                        schedule[emp.id][nextDay] = { start: "13", end: "22" };
+                    }
+                });
+            });
+
+            // 3. Adım: Günlük kontroller (2+ izinli kuralı, üst üste aynı mesaiyi önleme ve Pazar 5 kişi kuralı)
+            for (let d = 0; d < 7; d++) {
+                const offEmps = empOrder.filter(emp => schedule[emp.id][d]?.start === "0");
+                const workingEmps = empOrder.filter(emp => schedule[emp.id][d]?.start !== "0");
+
+                // KURAL A: Eğer o gün 2 veya daha fazla kişi izinliyse:
+                // Sabah tek açılış (10-19), diğer çalışanlar 12-22 (+1 saat fazla mesai)
+                if (offEmps.length >= 2 && workingEmps.length >= 2) {
+                    // Varyasyon denerken sabah tek açılışı farklı kişilere ver
+                    let pool = [...workingEmps];
+                    if (isShuffle) {
+                        for (let i = pool.length - 1; i > 0; i--) {
+                            const j = Math.floor(Math.random() * (i + 1));
+                            [pool[i], pool[j]] = [pool[j], pool[i]];
+                        }
+                    }
+                    let openerAssigned = false;
+                    pool.forEach(emp => {
+                        if (!openerAssigned) {
+                            schedule[emp.id][d] = { start: "10", end: "19" };
+                            openerAssigned = true;
+                        } else {
+                            schedule[emp.id][d] = { start: "12", end: "22" };
+                            overtimeDebt[emp.id] += 1; // 1 saat fazla mesai birikti
+                        }
+                    });
+                    continue;
+                }
+
+                // Normal gün: Boşta kalanları sabah/akşam eşitleyerek ve üst üste aynı mesaiyi engelleyerek doldur
+                let morningCount = 0;
+                let eveningCount = 0;
+                let unassigned = [];
+
+                workingEmps.forEach(emp => {
+                    const s = schedule[emp.id][d];
+                    if (s) {
+                        if (s.start === "10") morningCount++;
+                        if (s.start === "13") eveningCount++;
+                    } else {
+                        unassigned.push(emp);
+                    }
+                });
+
+                // Önceki günkü vardiyasına göre ters vardiya tercih edenleri önceliklendir
+                unassigned.sort((a, b) => {
+                    const prevA = schedule[a.id][(d - 1 + 7) % 7]?.start;
+                    const prevB = schedule[b.id][(d - 1 + 7) % 7]?.start;
+                    if (prevA === prevB) return isShuffle ? (Math.random() - 0.5) : 0;
+                    return prevA === "13" ? -1 : 1; // Dün akşamcı olanı bugün sabahçıya yaklaştır
+                });
+
+                unassigned.forEach(emp => {
+                    const prevDay = (d - 1 + 7) % 7;
+                    const prevShift = schedule[emp.id][prevDay];
+                    
+                    let assignMorning = true;
+
+                    // Öncelik: Üst üste aynı vardiya olmasın (dün sabahçıysa bugün akşamcı, dün akşamcıysa bugün sabahçı)
+                    if (prevShift && prevShift.start === "10") {
+                        assignMorning = false;
+                    } else if (prevShift && prevShift.start === "13") {
+                        assignMorning = true;
+                    } else {
+                        // Dün izinliyse veya belirsizse, gün içi dengeye göre ata
+                        assignMorning = morningCount <= eveningCount;
+                    }
+
+                    // Eğer gün içi dengesizlik çok açıldıysa (ör. fark 2+ ise) dengeyi koru
+                    if (assignMorning && morningCount - eveningCount >= 2) {
+                        assignMorning = false;
+                    } else if (!assignMorning && eveningCount - morningCount >= 2) {
+                        assignMorning = true;
+                    }
+
+                    if (assignMorning) {
+                        schedule[emp.id][d] = { start: "10", end: "19" };
+                        morningCount++;
+                    } else {
+                        schedule[emp.id][d] = { start: "13", end: "22" };
+                        eveningCount++;
+                    }
+                });
+
+                // KURAL B: Pazar günü (d === 6) ve 5 kişi çalışıyorsa 1 kişi ara vardiya (12-21)
+                if (d === 6 && workingEmps.length === 5) {
+                    const mEmps = workingEmps.filter(e => schedule[e.id][d]?.start === "10");
+                    const eEmps = workingEmps.filter(e => schedule[e.id][d]?.start === "13");
+                    let candidate = null;
+                    if (mEmps.length >= 3) candidate = mEmps[isShuffle ? Math.floor(Math.random() * mEmps.length) : mEmps.length - 1];
+                    else if (eEmps.length >= 3) candidate = eEmps[isShuffle ? Math.floor(Math.random() * eEmps.length) : eEmps.length - 1];
+                    else if (workingEmps.length > 0) candidate = workingEmps[isShuffle ? Math.floor(Math.random() * workingEmps.length) : 2];
+
+                    if (candidate) {
+                        schedule[candidate.id][d] = { start: "12", end: "21" };
+                    }
+                }
+            }
+
+        // --- EXCEL'E KOPYALAMA (GÖRSELDEKİ GİBİ STİLLİ TABLO FORMATI + OTOMATİK İZİN NOTU) ---
+        function copyForExcel() {
+            let dates = [];
+            for (let i = 0; i < 7; i++) {
+                let d = new Date(currentStartDate);
+                d.setDate(d.getDate() + i);
+                dates.push(`${d.getDate()}.${d.getMonth() + 1}.${d.getFullYear()}`);
+            }
+
+            // Excel'e yapıştırıldığında renk, kenarlık ve hücre birleştirmelerini koruyan HTML tablo
+            let tableHtml = `<table border="1" style="border-collapse: collapse; font-family: Calibri, Arial, sans-serif; font-size: 11pt; text-align: center;">`;
+            tableHtml += `<thead><tr>`;
+            tableHtml += `<th style="background-color: #000000; color: #ffffff; font-weight: bold; padding: 6px 12px; border: 1px solid #000000; text-align: center;">HİLLTOWN</th>`;
+            dates.forEach(date => {
+                tableHtml += `<th colspan="2" style="background-color: #d9d9d9; color: #000000; font-weight: bold; padding: 6px 8px; border: 1px solid #000000; text-align: center;">${date}</th>`;
+            });
+            tableHtml += `</tr></thead><tbody>`;
+
+            let extraLeaveNotes = [];
+            employees.forEach(emp => {
+                let offCount = 0;
+                tableHtml += `<tr>`;
+                tableHtml += `<td style="background-color: #ffffff; color: #000000; font-weight: normal; padding: 5px 10px; border: 1px solid #000000; text-align: center; white-space: nowrap;">${emp.name}</td>`;
+                for (let d = 0; d < 7; d++) {
+                    const s = schedule[emp.id]?.[d] || { start: "10", end: "19" };
+                    if (s.start === "0" && s.end === "0") offCount++;
+                    tableHtml += `<td style="background-color: #ffffff; color: #000000; padding: 5px 10px; border: 1px solid #000000; text-align: center;">${s.start}</td>`;
+                    tableHtml += `<td style="background-color: #ffffff; color: #000000; padding: 5px 10px; border: 1px solid #000000; text-align: center;">${s.end}</td>`;
+                }
+                tableHtml += `</tr>`;
+
+                // 1 günden fazla izinli olanları not olarak ekle (Görseldeki gibi)
+                if (offCount > 1) {
+                    extraLeaveNotes.push(`${emp.name} ${offCount - 1} GÜN ALACAK İZİN KULLANMIŞTIR.`);
+                }
+            });
+            tableHtml += `</tbody></table>`;
+
+            if (extraLeaveNotes.length > 0) {
+                tableHtml += `<br><table>`;
+                extraLeaveNotes.forEach(note => {
+                    tableHtml += `<tr><td colspan="15" style="font-family: Calibri, Arial, sans-serif; font-size: 11pt; text-align: left; border: none; padding: 4px 0;">${note}</td></tr>`;
+                });
+                tableHtml += `</table>`;
+            }
+
+            // Panoya HTML (Excel stilli) olarak kopyalama
+            let tempDiv = document.createElement("div");
+            tempDiv.innerHTML = tableHtml;
+            tempDiv.style.position = "fixed";
+            tempDiv.style.left = "-9999px";
+            document.body.appendChild(tempDiv);
+
+            const range = document.createRange();
+            range.selectNodeContents(tempDiv);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+
+            try {
+                document.execCommand("copy");
+                showToast("Görseldeki Excel formatı ve izin notlarıyla kopyalandı!");
+            } catch (err) {
+                showToast("Kopyalama başarısız oldu.");
+            }
+            selection.removeAllRanges();
+            document.body.removeChild(tempDiv);
+        }
                 } else {
                     // İlk açılışta (tablo boşsa) kayıtlı sabit izin gününü al
                     const off = parseInt(emp.offDay);
